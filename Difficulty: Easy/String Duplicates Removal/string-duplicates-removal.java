@@ -1,17 +1,16 @@
 class Solution {
-    String removeDuplicates(String s) {
-        int n=s.length();
-    
-        Stack<Character>st=new Stack<>();
-        for (char ch:s.toCharArray()){
-            if(!st.contains(ch)){
-                st.push(ch);
-            }
-        }
-        StringBuilder ans=new StringBuilder();
-        while(!st.isEmpty()){
-            ans.append(st.pop());
-        }
-        return ans.reverse().toString();
+  String removeDuplicates(String s) {
+    int n = s.length();
+    HashSet<Character> set = new HashSet<>();
+    StringBuilder ans = new StringBuilder();
+
+    for (char ch : s.toCharArray()) {
+      if (!set.contains(ch)) {
+        set.add(ch);
+        ans.append(ch);
+      }
     }
+
+    return ans.toString();
+  }
 }
