@@ -1,31 +1,23 @@
 class Solution {
     public boolean areIsomorphic(String s1, String s2) {
-        int n = s1.length();
-        int m = s2.length();
-
-        if(n != m) {
+        // code here
+        if(s1.length()!=s2.length()){
             return false;
         }
-
-        HashMap<Character, Character> map1 = new HashMap<>();
-        HashMap<Character, Character> map2 = new HashMap<>();
-
-        for(int i = 0; i < n; i++) {
-            char a = s1.charAt(i);
-            char b = s2.charAt(i);
-
-            if(map1.containsKey(a) && map1.get(a) != b) {
+        int n=s1.length();
+        int []maps=new int[256];
+        int []mapt=new int[256];
+        for(int i=0;i<n;i++){
+            char c1=s1.charAt(i);
+            char c2=s2.charAt(i);
+            if(maps[c1]!=mapt[c2]){
                 return false;
             }
-
-            if(map2.containsKey(b) && map2.get(b) != a) {
-                return false;
-            }
-
-            map1.put(a, b);
-            map2.put(b, a);
+            maps[c1]=i+1;
+            mapt[c2]=i+1;
+            
         }
-
         return true;
+        
     }
 }
