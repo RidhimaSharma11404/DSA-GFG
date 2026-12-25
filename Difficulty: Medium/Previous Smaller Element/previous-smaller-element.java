@@ -1,11 +1,10 @@
 class Solution {
     public static ArrayList<Integer> prevSmaller(int[] arr) {
 
-        int n = arr.length;
         Stack<Integer> st = new Stack<>();
         ArrayList<Integer> ans = new ArrayList<>();
 
-        for (int i = 0; i < n; i++) {
+        for (int i = 0; i < arr.length; i++) {
 
             while (!st.isEmpty() && st.peek() >= arr[i]) {
                 st.pop();
